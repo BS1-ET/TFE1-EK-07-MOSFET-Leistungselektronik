@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EK · MOSFET und Leistungselektronik – Stationspass</title>
+<style>
+:root{--rot:#C62828;--akz:#ef6c00;--dunkel:#222;--grau:#666;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px}
+header .t small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+header h1{margin:2px 0 0;font-size:1.35rem}
+main{max-width:1080px;margin:0 auto;padding:18px}
+.intro{background:#fff;border-left:5px solid var(--akz);padding:12px 16px;margin-bottom:18px}
+.ki{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layout-karte .board{grid-template-columns:repeat(4,1fr)}
+.layout-kanban .board{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.board,.layout-karte .board,.layout-kanban .board{grid-template-columns:1fr}}
+.st{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px 14px 30px;position:relative;min-height:170px}
+.layout-karte .st{border-radius:50% 50% 14px 14px / 30px 30px 14px 14px}
+.layout-pass .st{border-style:dashed}
+.layout-mappe .st{border-radius:4px 14px 14px 14px;border-top:10px solid var(--akz)}
+.layout-laborbuch .st{background:repeating-linear-gradient(#fff,#fff 23px,#e3f2fd 24px)}
+.st h2{margin:0 0 6px;font-size:1.05rem}
+.st .nr{position:absolute;top:-13px;left:14px;background:var(--akz);color:#fff;border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.st .tag{position:absolute;top:-11px;right:12px;background:#fff;border:1px solid var(--akz);color:var(--akz);border-radius:10px;font-size:.72rem;padding:1px 8px}
+.st.locked{opacity:.5;filter:grayscale(1)}
+.st.locked a,.st.locked button,.st.locked input{pointer-events:none}
+.st.locked::after{content:"🔒 gesperrt – erst den Test davor bestehen";position:absolute;bottom:8px;left:14px;font-size:.78rem;color:var(--grau)}
+.st.done{border-color:var(--gruen)}
+.st ul{margin:6px 0 0;padding-left:18px}
+.st a{color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--hell);margin-top:6px}
+.badge.ok{background:#e8f5e9;color:var(--gruen);font-weight:bold}
+.stempel{display:block;margin-top:8px;font-size:.85rem}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer;margin:2px 0}
+button.sek{background:#555}
+#quiz{display:none;background:#fff;border:2px solid var(--akz);border-radius:14px;padding:18px;margin-top:18px}
+.frage{border-bottom:1px solid #eee;padding:10px 0}
+.frage label{display:block;margin:3px 0;cursor:pointer}
+.fb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;display:none}
+.fb.r{background:#e8f5e9;display:block}.fb.f{background:#ffebee;display:block}
+.koord{font-size:.75rem;color:var(--grau)}
+table.ausw,table.t{border-collapse:collapse;margin-top:10px}
+table.ausw td,table.ausw th,table.t td,table.t th{border:1px solid #ccc;padding:4px 10px;font-size:.9rem;text-align:left}
+input[type=text]{width:130px;padding:4px}
+.extra{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid #ccc;color:var(--grau);font-size:.75rem;display:flex;justify-content:space-between}
+</style>
+</head>
+<body class="layout-pass">
+<header>
+  <img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t"><small>EK · LG 3 · TFE 1</small><h1>Einarbeitung bei Volta Drive Systems – Stationspass Leistungselektronik</h1></div>
+</header>
+<main>
+<div class="intro"><b>Ihr Auftrag:</b> Durchlaufen Sie die Stationen der Volta Drive Systems GmbH – vom MOSFET im Gebläsesteuergerät bis zum SiC-Modul im 800-V-Inverter. Haken Sie erledigte Stationen ab (Laborstationen nur mit Stempel). Abschluss: Test und <b>Bauteilauswahl</b> für die Gebläseendstufe aus LS EK 5. <a target="_blank" rel="noopener" href="pdf/610_EK_Leitsituation-Stationspass_27.pdf">Leitsituation und Stationspass</a> · <a target="_blank" rel="noopener" href="pdf/690_EK_Hilfekarten_27.pdf">Hilfekarten H1–H7</a> · <a target="_blank" rel="noopener" href="pdf/691_EK_Punktmatrix_27.pdf">Punktmatrix</a> · Teamarbeit: <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#teamarbeit">Methodenblatt</a></div>
+<div class="ki"><b>Hinweis zu KI-Werkzeugen:</b> Geben Sie in KI-Werkzeugen keine personenbezogenen Daten ein (Namen, Fotos von Personen, Noten). Prüfen Sie jede KI-Antwort mit Infoblatt, Tabellenbuch oder Messung – die Verantwortung für Ihr Ergebnis bleibt bei Ihnen.</div>
+<div class="board">
+<div class="st" id="s1"><div class="nr">S1</div><div class="tag">Pflicht ★</div><h2>Grundlagen FET</h2><ul><li><a target="_blank" rel="noopener" href="pdf/620_EK_Infoblatt-FET-MOSFET_27.pdf">Infoblatt FET und MOSFET</a></li><li><a target="_blank" rel="noopener" href="pdf/621_EK_Stationen-S1-S3_27.pdf">Arbeitsblatt S1 (Teil A)</a></li></ul><label class="stempel"><input type="checkbox" id="c_s1" onchange="stempel('s1')"> Station erledigt (Teamcheck)</label></div>
+<div class="st" id="s2"><div class="nr">S2</div><div class="tag">Pflicht ★★ · Labor</div><h2>Prüffeld: Kennlinie, R<sub>DS(on)</sub></h2><ul><li><a target="_blank" rel="noopener" href="pdf/622_EK_Labor-S2-Kennlinie_27.pdf">Labor S2</a></li></ul><label class="stempel"><input type="checkbox" id="c_s2" onchange="stempel('s2')"> Laborstempel der Lehrkraft</label></div>
+<div class="st" id="s3"><div class="nr">S3</div><div class="tag">Pflicht ★★</div><h2>Einkauf: Datenblatt, Logic-Level</h2><ul><li><a target="_blank" rel="noopener" href="pdf/621_EK_Stationen-S1-S3_27.pdf">Arbeitsblatt S3 (Teil B)</a></li></ul><label class="stempel"><input type="checkbox" id="c_s3" onchange="stempel('s3')"> Station erledigt (Teamcheck)</label></div>
+<div class="st" id="s4"><div class="nr">S4</div><div class="tag">Pflicht ★★ · Labor</div><h2>Gebläse mit PWM</h2><ul><li><a target="_blank" rel="noopener" href="pdf/630_EK_Infoblatt-MOSFET-Schalter-PWM_27.pdf">Infoblatt PWM und Verluste</a></li><li><a target="_blank" rel="noopener" href="pdf/631_EK_Labor-S4-PWM-Geblaese_27.pdf">Labor S4 (mit Arduino-Sketch)</a></li></ul><label class="stempel"><input type="checkbox" id="c_s4" onchange="stempel('s4')"> Laborstempel der Lehrkraft</label></div>
+<div class="st" id="s5"><div class="nr">S5</div><div class="tag">Pflicht ★★</div><h2>Verluste und Kühlkörper</h2><ul><li><a target="_blank" rel="noopener" href="pdf/632_EK_Station-S5-Verluste_27.pdf">Arbeitsblatt S5</a></li></ul><label class="stempel"><input type="checkbox" id="c_s5" onchange="stempel('s5')"> Station erledigt (Teamcheck)</label></div>
+<div class="st" id="s6"><div class="nr">S6</div><div class="tag">Pflicht ★★</div><h2>Traktionsinverter: IGBT und SiC</h2><ul><li><a target="_blank" rel="noopener" href="pdf/640_EK_Infoblatt-IGBT-SiC-SmartFET_27.pdf">Infoblatt Leistungshalbleiter</a></li><li><a target="_blank" rel="noopener" href="pdf/641_EK_Stationen-S6-S8_27.pdf">Arbeitsblatt S6 (Teil A)</a></li></ul><label class="stempel"><input type="checkbox" id="c_s6" onchange="stempel('s6')"> Station erledigt (Teamcheck)</label></div>
+<div class="st" id="s7"><div class="nr">S7</div><div class="tag">Pflicht ★★</div><h2>Bordnetz: Low-/High-Side, Smart-FET</h2><ul><li><a target="_blank" rel="noopener" href="pdf/641_EK_Stationen-S6-S8_27.pdf">Arbeitsblatt S7 (Teil B)</a></li></ul><label class="stempel"><input type="checkbox" id="c_s7" onchange="stempel('s7')"> Station erledigt (Teamcheck)</label></div>
+<div class="st" id="s8"><div class="nr">S8</div><div class="tag">Wahl ★★★</div><h2>Gate-Treiber, Bootstrap, Totzeit</h2><ul><li><a target="_blank" rel="noopener" href="pdf/641_EK_Stationen-S6-S8_27.pdf">Arbeitsblatt S8 (Teil C)</a></li></ul><label class="stempel"><input type="checkbox" id="c_s8" onchange="stempel('s8')"> Station erledigt (Teamcheck)</label></div>
+<div class="st" id="t"><div class="nr">T</div><div class="tag">Pflicht</div><h2>Abschlusstest</h2><p>10 Fragen zu allen Pflichtstationen, ab 80 % bestanden. Danach: Bauteilauswahl für das Frigotherm-Gebläse (1 Seite).</p><p><button onclick="starte('t1')">Test starten</button></p><span class="badge" id="b_t1">noch nicht bestanden</span></div>
+</div>
+<div id="quiz"></div>
+
+</main>
+<footer><span>EK · LG 3 · MOSFET und Leistungselektronik · Stationspass · zu LS EK 7</span><span>TFE1_EK_index-28</span></footer>
+<script>
+const K="tfe1ek7_", TESTS={"t1": {"titel": "Abschlusstest MOSFET und Leistungselektronik (ab 80 % bestanden)", "gate": true, "fragen": [{"k": "IA1", "t": "Was bedeutet „selbstsperrend“ beim MOSFET?", "o": ["Er sperrt bei Überhitzung.", "Ohne Gate-Spannung ist er gesperrt.", "Er sperrt in beiden Richtungen.", "Er braucht keinen Kühlkörper."], "r": [1], "e": "Anreicherungs-MOSFET: U_GS = 0 → gesperrt."}, {"k": "IA2", "t": "Warum braucht ein MOSFET-Schalter einen Pull-down-Widerstand zwischen Gate und Source?", "o": ["um den Laststrom zu begrenzen", "damit das Gate bei offener Ansteuerung sicher entladen ist", "um die Verstärkung einzustellen", "als Freilaufpfad"], "r": [1], "e": "Die Gate-Kapazität behält sonst ihre Ladung."}, {"k": "IC3", "t": "Ein Mikrocontroller liefert 3,3 V. Welcher MOSFET ist geeignet?", "o": ["Standard-MOSFET, R_DS(on) bei 10 V angegeben", "Logic-Level-MOSFET mit R_DS(on)-Angabe bei 2,5 … 4,5 V", "jeder MOSFET mit U_DSS > 30 V", "ein JFET"], "r": [1], "e": "R_DS(on) muss bei der tatsächlichen Gate-Spannung garantiert sein."}, {"k": "IA3", "t": "I_D = 3 A, R_DS(on) = 20 mΩ, D = 50 %. Durchlassverluste in mW?", "num": 90, "tol": 1, "u": "mW", "e": "P = 9 A² · 0,02 Ω · 0,5 = 90 mW."}, {"k": "IA3", "t": "U = 24 V, I = 5 A, t_r + t_f = 0,4 µs, f = 25 kHz. Schaltverluste in W?", "num": 0.6, "tol": 0.02, "u": "W", "e": "P = 0,5 · 24 · 5 · 0,4 µs · 25 kHz = 0,6 W."}, {"k": "IA3", "t": "PWM an 14 V mit D = 35 %. Mittlere Spannung an der Last in V?", "num": 4.9, "tol": 0.05, "u": "V", "e": "U_AV = 0,35 · 14 V = 4,9 V."}, {"k": "IA3", "t": "P_V = 4 W, ϑ_U = 50 °C, ϑ_j,zul = 125 °C, R_thJC + R_thCH = 1,5 K/W. Größter zulässiger R_thHA in K/W?", "num": 17.25, "tol": 0.1, "u": "K/W", "e": "75 K / 4 W − 1,5 K/W = 17,25 K/W."}, {"k": "IA2", "t": "Warum erhöhen SiC-MOSFETs die Reichweite eines E-Fahrzeugs?", "o": ["höhere Sperrspannung als IGBT", "kleinere Verluste bei Teillast und kleinere Schaltverluste", "sie brauchen keine Ansteuerung", "sie ersetzen die Batterie-Kühlung"], "r": [1], "e": "Widerstandsverhalten ohne Schwellspannung + schnelles Schalten."}, {"k": "IA2", "t": "Wozu dient die Totzeit in einer Halbbrücke?", "o": ["Sie verlängert die Lebensdauer der Batterie.", "Sie verhindert, dass oberer und unterer Schalter gleichzeitig leiten.", "Sie senkt die PWM-Frequenz.", "Sie lädt den Bootstrap-Kondensator."], "r": [1], "e": "Kein Querstrom (Kurzschluss des Zwischenkreises)."}, {"k": "IC3", "t": "Eine Leitung zwischen Leuchte und Schalter scheuert an der Karosserie durch, die Leuchte brennt dauerhaft. Welche Schalterart?", "o": ["High-Side", "Low-Side", "Smart-High-Side", "beide gleich"], "r": [1], "e": "Low-Side: der Masseschluss überbrückt den Schalter."}]}}, ST=[{"id": "s1", "lock": null, "test": null}, {"id": "s2", "lock": null, "test": null}, {"id": "s3", "lock": null, "test": null}, {"id": "s4", "lock": null, "test": null}, {"id": "s5", "lock": null, "test": null}, {"id": "s6", "lock": null, "test": null}, {"id": "s7", "lock": null, "test": null}, {"id": "s8", "lock": null, "test": null}, {"id": "t", "lock": null, "test": "t1"}];
+function lies(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function schreib(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function stand(){
+  for(const id in TESTS){const r=lies(id);const b=document.getElementById('b_'+id);if(!b)continue;
+    if(r){b.textContent=(TESTS[id].gate?(r.p>=80?'bestanden':'nicht bestanden')+' – ':'bearbeitet – ')+r.p+' %';if(!TESTS[id].gate||r.p>=80)b.classList.add('ok');}}
+  for(const s of ST){const el=document.getElementById(s.id);if(!el)continue;
+    if(s.lock){const r=lies(s.lock);if(r&&r.p>=80)el.classList.remove('locked');else el.classList.add('locked');}
+    let fertig=false;if(s.test){const r=lies(s.test);fertig=r&&(r.p>=80||!TESTS[s.test].gate);}
+    const c=document.getElementById('c_'+s.id);if(c){c.checked=!!lies('c_'+s.id);if(c.checked)fertig=true;}
+    el.classList.toggle('done',!!fertig);}
+}
+function stempel(id){schreib('c_'+id,document.getElementById('c_'+id).checked);stand();}
+function starte(id){
+  const s=ST.find(x=>x.test===id);if(s){const el=document.getElementById(s.id);if(el&&el.classList.contains('locked'))return;}
+  const T=TESTS[id],q=document.getElementById('quiz');let h='<h2>'+T.titel+'</h2>';
+  T.fragen.forEach((f,i)=>{h+='<div class="frage"><b>'+(i+1)+'. '+f.t+'</b> <span class="koord">('+f.k+')</span><br>';
+    if(f.num!==undefined)h+='<input type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl, z. B. 12,5" id="f'+i+'"> '+(f.u||'');
+    else f.o.forEach((o,j)=>h+='<label><input type="'+(f.multi?'checkbox':'radio')+'" name="f'+i+'" value="'+j+'"> '+o+'</label>');
+    h+='<div class="fb" id="fb'+i+'"></div></div>';});
+  h+='<p><button onclick="werte(\''+id+'\')">Auswerten</button> <button class="sek" onclick="document.getElementById(\'quiz\').style.display=\'none\'">Schließen</button></p><div id="erg"></div>';
+  q.innerHTML=h;q.style.display='block';q.scrollIntoView({behavior:'smooth'});
+}
+function werte(id){
+  const T=TESTS[id];let ok=0;const k={};
+  T.fragen.forEach((f,i)=>{let r;
+    if(f.num!==undefined){const v=parseFloat((document.getElementById('f'+i).value||'').replace(',','.'));r=!isNaN(v)&&Math.abs(v-f.num)<=f.tol;}
+    else{const sel=[...document.querySelectorAll('input[name=f'+i+']:checked')].map(x=>+x.value).sort().join();r=sel===f.r.slice().sort().join();}
+    if(r)ok++;k[f.k]=k[f.k]||[0,0];k[f.k][1]++;if(r)k[f.k][0]++;
+    const fb=document.getElementById('fb'+i);fb.className='fb '+(r?'r':'f');fb.textContent=(r?'Richtig. ':'Nicht richtig. ')+f.e;});
+  const p=Math.round(ok/T.fragen.length*100);const alt=lies(id);if(!alt||p>=alt.p)schreib(id,{p:p,t:Date.now()});
+  let h='<p><b>Ergebnis: '+ok+' von '+T.fragen.length+' ('+p+' %)'+(T.gate?(p>=80?' – bestanden.':' – noch nicht bestanden. Fehler nacharbeiten und erneut versuchen.'):'')+'</b></p>';
+  h+='<table class="ausw"><tr><th>Koordinate</th><th>richtig</th></tr>';for(const x in k)h+='<tr><td>'+x+'</td><td>'+k[x][0]+' / '+k[x][1]+'</td></tr>';h+='</table>';
+  document.getElementById('erg').innerHTML=h;stand();
+}
+
+stand();
+</script>
+</body>
+</html>
